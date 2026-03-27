@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isaac Bukola — Wix Expert Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lime: #b8d900;
+    --lime-light: #cff524;
+    --black: #111111;
+    --dark: #ffffff;
+    --card: #f4f4f0;
+    --border: #e0e0da;
+    --white: #111111;
+    --muted: #666;
+    --font-display: 'Bebas Neue', 'Arial Black', 'Impact', sans-serif;
+    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'DM Mono', 'Courier New', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #fafaf7;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(250,250,247,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 60px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--lime); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .nav-links > li {
+    position: relative;
+  }
+
+  .nav-links > li > a, .nav-links > li > span {
+    display: flex; align-items: center; gap: 5px;
+    padding: 8px 14px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-radius: 6px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .nav-links > li > a:hover, .nav-links > li > span:hover,
+  .nav-links > li.active > a, .nav-links > li.active > span {
+    color: var(--black);
+    background: var(--card);
+  }
+
+  .nav-links > li > a.active-link { color: var(--lime); }
+
+  .dropdown-arrow {
+    font-size: 9px;
+    transition: transform 0.2s;
+  }
+
+  .nav-links > li.dd-open .dropdown-arrow {
+    transform: rotate(180deg);
+  }
+
+  .dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-width: 200px;
+    padding: 8px;
+    list-style: none;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+  }
+
+  .nav-links > li.dd-open .dropdown {
+    display: block;
+    animation: fadeDown 0.18s ease;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .dropdown li a {
+    display: block;
+    padding: 9px 14px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 6px;
+    transition: all 0.15s;
+  }
+  .dropdown li a:hover {
+    color: var(--lime);
+    background: rgba(184,217,0,0.08);
+  }
+
+  .nav-cta {
+    background: var(--lime) !important;
+    color: var(--black) !important;
+    font-weight: 600 !important;
+    padding: 9px 20px !important;
+    border-radius: 6px !important;
+  }
+  .nav-cta:hover { opacity: 0.9; }
+
+  /* ---- PAGES ---- */
+  .page {
+    display: none;
+    min-height: 100vh;
+    padding-top: 70px;
+  }
+  .page.active { display: block; }
+
+  /* ---- HOME ---- */
+  .home-hero {
+    min-height: calc(100vh - 70px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(207,245,36,0.1);
+    border: 1px solid rgba(207,245,36,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--lime);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    animation: slideIn 0.6s ease both;
+  }
+  .hero-badge .dot {
+    width: 6px; height: 6px;
+    background: var(--lime);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 8vw, 120px);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    color: var(--black);
+    animation: slideIn 0.7s ease 0.1s both;
+    margin-bottom: 28px;
+  }
+  .hero-title .accent { color: var(--lime); }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 460px;
+    line-height: 1.7;
+    animation: slideIn 0.7s ease 0.2s both;
+    margin-bottom: 44px;
+  }
+
+  .hero-btns {
+    display: flex; gap: 14px;
+    animation: slideIn 0.7s ease 0.3s both;
+  }
+
+  .btn-primary {
+    background: var(--lime);
+    color: var(--black);
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(207,245,36,0.3); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--black);
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+    border: 1px solid #ccc;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--black); }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: slideIn 0.8s ease 0.3s both;
+    padding-left: 60px;
+  }
+
+  .hero-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color 0.2s;
+  }
+  .stat-card:hover { border-color: rgba(207,245,36,0.4); }
+  .stat-card .num {
+    font-family: var(--font-display);
+    font-size: 52px;
+    color: var(--lime);
+    line-height: 1;
+  }
+  .stat-card .label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .marquee-wrap {
+    overflow: hidden;
+    background: var(--lime);
+    padding: 14px 0;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 40px;
+    white-space: nowrap;
+    animation: marquee 18s linear infinite;
+  }
+  .marquee-track span {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--black);
+    flex-shrink: 0;
+  }
+  .marquee-track .sep { color: rgba(0,0,0,0.4); }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .home-services {
+    padding: 100px 60px;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--lime);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1;
+    margin-bottom: 60px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .service-item {
+    background: #ffffff;
+    padding: 40px;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .service-item:hover { background: var(--card); }
+
+  .service-icon {
+    width: 44px; height: 44px;
+    background: rgba(207,245,36,0.1);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .service-item h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .service-item p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ---- ABOUT ---- */
+  .about-hero {
+    padding: 80px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    min-height: calc(100vh - 70px);
+  }
+
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-frame {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--card);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-img-frame::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(184,217,0,0.06), transparent);
+  }
+  .about-tag {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    background: var(--lime);
+    color: var(--black);
+    padding: 16px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .about-content .section-title { margin-bottom: 24px; }
+
+  .about-text {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-size: 15px;
+  }
+
+  .skills-chips {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 32px;
+  }
+  .chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--white);
+    transition: all 0.2s;
+  }
+  .chip:hover { border-color: var(--lime); color: var(--lime); }
+
+  /* ---- PORTFOLIO ---- */
+  .portfolio-hero {
+    padding: 80px 60px 40px;
+  }
+
+  .portfolio-filters {
+    display: flex; gap: 10px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--lime);
+    color: var(--black);
+    border-color: var(--lime);
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 0 60px 80px;
+  }
+
+  .portfolio-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.3s, border-color 0.3s;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .portfolio-card:hover {
+    border-color: rgba(184,217,0,0.5);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+  }
+
+  .portfolio-thumb {
+    aspect-ratio: 16/10;
+    background: linear-gradient(135deg, #1a1a1a, #222);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portfolio-thumb::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(207,245,36,0.08), transparent 60%);
+  }
+
+  .portfolio-info { padding: 24px; }
+  .portfolio-tag {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--lime);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .portfolio-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .portfolio-info p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ---- CASE STUDY ---- */
+  .casestudy-page {
+    padding: 80px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .case-list { display: flex; flex-direction: column; gap: 2px; }
+
+  .case-row {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: center;
+    gap: 40px;
+    padding: 28px 32px;
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .case-row:hover {
+    background: var(--card);
+    border-color: rgba(207,245,36,0.3);
+  }
+
+  .case-num {
+    font-family: var(--font-display);
+    font-size: 36px;
+    color: var(--border);
+  }
+
+  .case-info h3 { font-size: 20px; margin-bottom: 4px; }
+  .case-info p { font-size: 13px; color: var(--muted); }
+
+  .case-tags { display: flex; gap: 8px; }
+  .case-tag {
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ---- FAQ ---- */
+  .faq-page { padding: 80px 60px; max-width: 900px; margin: 0 auto; }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 28px 0;
+    cursor: pointer;
+  }
+
+  .faq-question {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--white);
+    transition: color 0.2s;
+  }
+  .faq-question:hover { color: var(--lime); }
+
+  .faq-icon {
+    width: 32px; height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .faq-item.open .faq-icon {
+    background: var(--lime);
+    color: var(--black);
+    border-color: var(--lime);
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .faq-item.open .faq-answer {
+    max-height: 400px;
+    padding-top: 18px;
+  }
+
+  /* ---- TESTIMONIALS ---- */
+  .testimonials-page { padding: 80px 60px; }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 60px;
+  }
+
+  .testi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    transition: all 0.2s;
+  }
+  .testi-card:hover { border-color: rgba(207,245,36,0.3); }
+
+  .testi-stars {
+    color: var(--lime);
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .testi-text {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .testi-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .testi-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--lime), #8ab800);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    color: var(--black);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .testi-name { font-weight: 600; font-size: 14px; }
+  .testi-role { font-size: 12px; color: var(--muted); }
+
+  /* ---- UPWORK SHOWCASE ---- */
+  .upwork-page { padding: 80px 60px; }
+
+  .upwork-profile-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 48px;
+    margin-bottom: 40px;
+  }
+
+  .upwork-avatar {
+    width: 120px; height: 120px;
+    background: linear-gradient(135deg, var(--lime), #8ab800);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+    font-family: var(--font-display);
+    color: var(--black);
+    flex-shrink: 0;
+  }
+
+  .upwork-badge-row {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .upwork-badge {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(207,245,36,0.1);
+    border: 1px solid rgba(207,245,36,0.3);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--lime);
+    font-weight: 500;
+  }
+
+  .upwork-title {
+    font-family: var(--font-display);
+    font-size: 40px;
+    margin-bottom: 8px;
+  }
+
+  .upwork-desc { color: var(--muted); font-size: 15px; line-height: 1.7; }
+
+  .upwork-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .upwork-stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+  }
+  .upwork-stat .big {
+    font-family: var(--font-display);
+    font-size: 44px;
+    color: var(--lime);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .upwork-stat .small { font-size: 13px; color: var(--muted); }
+
+  /* ---- ASSURANCE ---- */
+  .assurance-page { padding: 80px 60px; }
+
+  .assurance-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 60px;
+  }
+
+  .assurance-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    display: flex; gap: 24px;
+    transition: all 0.2s;
+  }
+  .assurance-card:hover { border-color: rgba(207,245,36,0.4); }
+
+  .assurance-icon {
+    width: 52px; height: 52px;
+    background: rgba(207,245,36,0.1);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .assurance-card h3 { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+  .assurance-card p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+
+  /* ---- SERVICES PAGE ---- */
+  .services-page { padding: 80px 60px; }
+
+  .services-full-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 60px;
+  }
+
+  .service-full-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 24px;
+    transition: all 0.2s;
+  }
+  .service-full-card:hover {
+    border-color: var(--lime);
+    background: rgba(207,245,36,0.04);
+  }
+  .service-full-card h3 { font-size: 15px; font-weight: 600; margin: 14px 0 8px; }
+  .service-full-card p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  /* ---- CONTACT ---- */
+  .contact-page {
+    padding: 80px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    min-height: calc(100vh - 70px);
+    align-items: center;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group label { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .form-group input, .form-group textarea, .form-group select {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--lime);
+  }
+  .form-group select option { background: #ffffff; color: var(--black); }
+  .form-group textarea { height: 140px; }
+
+  .contact-info { display: flex; flex-direction: column; gap: 32px; }
+
+  .contact-info-item {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .contact-info-icon {
+    width: 48px; height: 48px;
+    background: rgba(207,245,36,0.1);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .contact-info-item h4 { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .contact-info-item p { font-size: 16px; font-weight: 500; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: var(--black);
+  }
+  .footer-logo span { color: var(--lime); }
+
+  .footer-copy { font-size: 13px; color: var(--muted); }
+
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--lime); }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* EDITABLE HIGHLIGHT */
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+  [contenteditable="true"]:hover {
+    background: rgba(207,245,36,0.05);
+    outline: 1px dashed rgba(207,245,36,0.3);
+  }
+  [contenteditable="true"]:focus {
+    background: rgba(207,245,36,0.08);
+    outline: 1px solid rgba(207,245,36,0.5);
+  }
+
+  /* ---- IMAGE UPLOAD ZONES ---- */
+  .img-upload-zone {
+    position: relative;
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .img-upload-zone input[type="file"] {
+    display: none;
+  }
+  .img-upload-zone img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: inherit;
+  }
+  .img-upload-overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 0.2s;
+    border-radius: inherit;
+    z-index: 2;
+  }
+  .img-upload-zone:hover .img-upload-overlay { opacity: 1; }
+  .img-upload-overlay span {
+    font-size: 13px; font-weight: 600;
+    color: var(--lime);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .img-upload-overlay .upload-icon { font-size: 28px; }
+
+  /* Placeholder state (no image yet) */
+  .img-upload-zone.empty .img-upload-overlay { opacity: 1; background: transparent; }
+  .img-upload-zone.empty:hover .img-upload-overlay { background: rgba(207,245,36,0.06); }
+
+  .img-placeholder-icon {
+    font-size: 36px;
+    opacity: 0.3;
+  }
+
+  /* Avatar upload */
+  .avatar-upload-zone {
+    position: relative;
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .avatar-upload-zone input[type="file"] { display: none; }
+  .avatar-upload-zone img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    position: absolute; inset: 0;
+  }
+  .avatar-upload-zone .avatar-overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-size: 11px; font-weight: 600;
+    color: var(--lime);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    gap: 4px;
+  }
+  .avatar-upload-zone:hover .avatar-overlay { opacity: 1; }
+
+  .edit-mode-banner {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--lime);
+    color: var(--black);
+    padding: 12px 24px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 1000;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(207,245,36,0.3);
+    display: flex; align-items: center; gap: 8px;
+    transition: all 0.2s;
+  }
+  .edit-mode-banner:hover { transform: translateY(-2px); }
+  .edit-dot { width: 8px; height: 8px; background: var(--black); border-radius: 50%; animation: pulse 1.5s infinite; }
+  /* ========== MOBILE HAMBURGER ========== */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+    z-index: 1100;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--black);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 70px; left: 0; right: 0; bottom: 0;
+    background: rgba(250,250,247,0.98);
+    backdrop-filter: blur(20px);
+    z-index: 999;
+    padding: 24px 24px 40px;
+    overflow-y: auto;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .mobile-nav.open { display: flex; }
+
+  .mobile-nav a, .mobile-nav .mob-section-label {
+    display: block;
+    padding: 14px 16px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--black);
+    text-decoration: none;
+    border-radius: 10px;
+    transition: all 0.15s;
+  }
+  .mobile-nav a:hover { background: var(--card); color: var(--lime); }
+  .mobile-nav .mob-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 18px 16px 6px;
+  }
+  .mobile-nav .mob-cta {
+    background: var(--lime);
+    color: var(--black) !important;
+    font-weight: 700 !important;
+    text-align: center;
+    margin-top: 12px;
+    padding: 16px !important;
+  }
+
+  /* ========== MOBILE RESPONSIVE ========== */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    /* Home hero */
+    .home-hero {
+      grid-template-columns: 1fr;
+      padding: 40px 20px 60px;
+      min-height: auto;
+    }
+    .hero-right { padding-left: 0; margin-top: 40px; }
+    .hero-title { font-size: clamp(52px, 14vw, 80px); }
+
+    /* Home services */
+    .home-services { padding: 60px 20px; }
+    .services-grid { grid-template-columns: 1fr; }
+
+    /* About */
+    .about-hero { grid-template-columns: 1fr; padding: 40px 20px; gap: 40px; }
+    .about-img-frame { aspect-ratio: 4/3; }
+
+    /* Portfolio */
+    .portfolio-hero { padding: 40px 20px 20px; }
+    .portfolio-grid { grid-template-columns: 1fr; padding: 0 20px 60px; }
+    .portfolio-filters { gap: 6px; }
+    .filter-btn { padding: 7px 14px; font-size: 12px; }
+
+    /* Case studies */
+    .casestudy-page { padding: 40px 20px; }
+    .case-row { grid-template-columns: 50px 1fr; gap: 16px; padding: 20px 16px; }
+    .case-tags { display: none; }
+    .case-num { font-size: 28px; }
+
+    /* FAQ */
+    .faq-page { padding: 40px 20px; }
+
+    /* Testimonials */
+    .testimonials-page { padding: 40px 20px; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+
+    /* Upwork */
+    .upwork-page { padding: 40px 20px; }
+    .upwork-profile-card { grid-template-columns: 1fr; gap: 24px; padding: 28px 20px; }
+    .upwork-avatar { width: 80px; height: 80px; font-size: 32px; }
+    .upwork-stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .upwork-title { font-size: 28px; }
+
+    /* Assurance */
+    .assurance-page { padding: 40px 20px; }
+    .assurance-grid { grid-template-columns: 1fr; }
+
+    /* Services */
+    .services-page { padding: 40px 20px; }
+    .services-full-grid { grid-template-columns: 1fr 1fr; }
+
+    /* Contact */
+    .contact-page { grid-template-columns: 1fr; padding: 40px 20px; gap: 40px; min-height: auto; }
+
+    /* Section titles */
+    .section-title { font-size: clamp(32px, 8vw, 52px); margin-bottom: 32px; }
+
+    /* Footer */
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 20px; }
+
+    /* Edit banner */
+    .edit-mode-banner { bottom: 16px; right: 16px; padding: 10px 18px; font-size: 12px; }
+
+    /* Stat grid */
+    .hero-stat-grid { grid-template-columns: 1fr 1fr; }
+
+    /* Add project modal */
+    #addProjectModal > div { padding: 28px 20px; width: calc(100vw - 32px); }
+  }
+
+  @media (max-width: 480px) {
+    .hero-title { font-size: clamp(44px, 16vw, 66px); }
+    .services-full-grid { grid-template-columns: 1fr; }
+    .upwork-stats { grid-template-columns: 1fr 1fr; }
+    .assurance-card { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ISAAC<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')" class="active-link" id="nav-home">Home</a></li>
+    <li>
+      <span onclick="showPage('about')" id="nav-about">About ▾</span>
+      <ul class="dropdown">
+        <li><a href="#" onclick="showPage('about')">About Me</a></li>
+        <li><a href="#" onclick="showPage('assurance')">My Promise</a></li>
+      </ul>
+    </li>
+    <li>
+      <span onclick="showPage('services')" id="nav-services">Services ▾</span>
+      <ul class="dropdown">
+        <li><a href="#" onclick="showPage('services')">All Services</a></li>
+        <li><a href="#" onclick="showPage('services')">Wix / Wix Studio</a></li>
+        <li><a href="#" onclick="showPage('services')">Wix Velo / Code</a></li>
+        <li><a href="#" onclick="showPage('services')">eCommerce</a></li>
+        <li><a href="#" onclick="showPage('services')">WordPress & Shopify</a></li>
+      </ul>
+    </li>
+    <li>
+      <span onclick="showPage('portfolio')" id="nav-portfolio">Work ▾</span>
+      <ul class="dropdown">
+        <li><a href="#" onclick="showPage('portfolio')">Portfolio</a></li>
+        <li><a href="#" onclick="showPage('casestudy')">Case Studies</a></li>
+      </ul>
+    </li>
+    <li><a href="#" onclick="showPage('testimonials')" id="nav-testimonials">Testimonials</a></li>
+    <li><a href="#" onclick="showPage('upwork')" id="nav-upwork">Upwork</a></li>
+    <li><a href="#" onclick="showPage('faq')" id="nav-faq">FAQ</a></li>
+    <li><a href="#" onclick="showPage('contact')" class="nav-cta" id="nav-contact">Hire Me</a></li>
+  </ul>
+
+  <!-- Hamburger -->
+  <div class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mob-section-label">Menu</div>
+  <a href="#" onclick="mobileGo('home')">🏠 Home</a>
+  <div class="mob-section-label">About</div>
+  <a href="#" onclick="mobileGo('about')">👤 About Me</a>
+  <a href="#" onclick="mobileGo('assurance')">🤝 My Promise</a>
+  <div class="mob-section-label">Services</div>
+  <a href="#" onclick="mobileGo('services')">🎨 All Services</a>
+  <div class="mob-section-label">Work</div>
+  <a href="#" onclick="mobileGo('portfolio')">💼 Portfolio</a>
+  <a href="#" onclick="mobileGo('casestudy')">📋 Case Studies</a>
+  <div class="mob-section-label">More</div>
+  <a href="#" onclick="mobileGo('testimonials')">⭐ Testimonials</a>
+  <a href="#" onclick="mobileGo('upwork')">🔗 Upwork</a>
+  <a href="#" onclick="mobileGo('faq')">❓ FAQ</a>
+  <a href="#" onclick="mobileGo('contact')" class="mob-cta">✉️ Hire Me</a>
+</div>
+
+<!-- ========== HOME PAGE ========== -->
+<div class="page active" id="page-home">
+  <section class="home-hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-left">
+      <div class="hero-badge"><span class="dot"></span><span contenteditable="true">Available for new projects</span></div>
+      <h1 class="hero-title">
+        <span contenteditable="true">WIX</span><br>
+        <span contenteditable="true">EXPERT</span><br>
+        <span class="accent" contenteditable="true">DEVELOPER</span>
+      </h1>
+      <p class="hero-sub" contenteditable="true">I build high-performance Wix and Wix Studio websites — from custom Velo code to full eCommerce setups. Certified, fast, and obsessed with quality.</p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="#" onclick="showPage('portfolio')">View My Work</a>
+        <a class="btn-outline" href="#" onclick="showPage('contact')">Let's Talk</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat-grid">
+        <div class="stat-card">
+          <div class="num" contenteditable="true">50+</div>
+          <div class="label" contenteditable="true">Projects Delivered</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" contenteditable="true">100%</div>
+          <div class="label" contenteditable="true">Job Success Rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" contenteditable="true">2+</div>
+          <div class="label" contenteditable="true">Years Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" contenteditable="true">∞</div>
+          <div class="label" contenteditable="true">Passion for Code</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>WIX STUDIO</span><span class="sep">✦</span>
+      <span>WIX VELO</span><span class="sep">✦</span>
+      <span>ECOMMERCE</span><span class="sep">✦</span>
+      <span>CUSTOM CODE</span><span class="sep">✦</span>
+      <span>WIX BOOKINGS</span><span class="sep">✦</span>
+      <span>RESPONSIVE DESIGN</span><span class="sep">✦</span>
+      <span>API INTEGRATIONS</span><span class="sep">✦</span>
+      <span>WIX STUDIO</span><span class="sep">✦</span>
+      <span>WIX VELO</span><span class="sep">✦</span>
+      <span>ECOMMERCE</span><span class="sep">✦</span>
+      <span>CUSTOM CODE</span><span class="sep">✦</span>
+      <span>WIX BOOKINGS</span><span class="sep">✦</span>
+      <span>RESPONSIVE DESIGN</span><span class="sep">✦</span>
+      <span>API INTEGRATIONS</span><span class="sep">✦</span>
+    </div>
+  </div>
+
+  <section class="home-services">
+    <div class="section-label">What I Do</div>
+    <h2 class="section-title" contenteditable="true">CORE SERVICES</h2>
+    <div class="services-grid">
+      <div class="service-item">
+        <div class="service-icon">🎨</div>
+        <h3 contenteditable="true">Wix Studio Design</h3>
+        <p contenteditable="true">Pixel-perfect custom websites built from scratch in Wix Studio with advanced animations and layouts.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">⚡</div>
+        <h3 contenteditable="true">Velo Custom Code</h3>
+        <p contenteditable="true">Powerful backend logic, custom APIs, databases, and dynamic functionality via Wix Velo.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🛒</div>
+        <h3 contenteditable="true">eCommerce Stores</h3>
+        <p contenteditable="true">Full Wix Store setup — products, payment gateways, shipping, inventory, and conversion optimization.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">📅</div>
+        <h3 contenteditable="true">Booking Systems</h3>
+        <p contenteditable="true">Wix Bookings configuration for appointments, consultancies, and class scheduling.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🔧</div>
+        <h3 contenteditable="true">Website Revamps</h3>
+        <p contenteditable="true">Modernizing outdated Wix sites with fresh design, improved UX, and better performance.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🔌</div>
+        <h3 contenteditable="true">API Integrations</h3>
+        <p contenteditable="true">Connect your Wix site to third-party tools — CRMs, payment processors, marketing tools, and more.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== ABOUT PAGE ========== -->
+<div class="page" id="page-about">
+  <section class="about-hero">
+    <div class="about-img-wrap">
+      <div class="about-img-frame" style="font-size:unset;">
+        <div class="img-upload-zone empty" onclick="triggerUpload(this)" style="width:100%;height:100%;border-radius:20px;">
+          <input type="file" accept="image/*" onchange="loadImage(this)">
+          <div class="img-placeholder-icon">🖼️</div>
+          <div class="img-upload-overlay">
+            <div class="upload-icon">📷</div>
+            <span>Click to upload photo</span>
+          </div>
+        </div>
+        <div class="about-tag" contenteditable="true">Certified Wix Expert</div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title" contenteditable="true">ISAAC BUKOLA</h2>
+      <p class="about-text" contenteditable="true">I'm a passionate Wix Expert and CMS specialist based in Lagos, Nigeria, with 2+ years of hands-on experience building stunning, high-performing websites on Upwork.</p>
+      <p class="about-text" contenteditable="true">I'm fully certified in Wix, Wix Studio, and Velo development, with additional expertise in WordPress, Shopify, Lead Generation, Email Marketing, and SEO. I've successfully delivered 50+ projects with a 100% client satisfaction rate.</p>
+      <p class="about-text" contenteditable="true">I'm obsessed with clean design, smooth functionality, and mobile responsiveness. If you need a dedicated Wix professional who delivers quality work at an affordable price — you've found your person.</p>
+      <div class="skills-chips">
+        <span class="chip">Wix Studio</span>
+        <span class="chip">Wix Velo</span>
+        <span class="chip">Editor X</span>
+        <span class="chip">Wix Stores</span>
+        <span class="chip">Wix Bookings</span>
+        <span class="chip">Wix Events</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">HTML5/CSS3</span>
+        <span class="chip">WordPress</span>
+        <span class="chip">Shopify</span>
+        <span class="chip">SEO</span>
+        <span class="chip">API Integrations</span>
+        <span class="chip">CRM Setup</span>
+        <span class="chip">Email Marketing</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== PORTFOLIO PAGE ========== -->
+<div class="page" id="page-portfolio">
+  <section class="portfolio-hero">
+    <div class="section-label">My Work</div>
+    <h2 class="section-title" contenteditable="true">SELECTED PROJECTS</h2>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+      <div class="portfolio-filters" id="portfolioFilters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="wix-studio">Wix Studio</button>
+        <button class="filter-btn" data-filter="ecommerce">eCommerce</button>
+        <button class="filter-btn" data-filter="booking">Booking Sites</button>
+        <button class="filter-btn" data-filter="corporate">Corporate</button>
+        <button class="filter-btn" data-filter="velo">Velo / Code</button>
+        <button class="filter-btn" data-filter="wordpress">WordPress</button>
+      </div>
+      <button class="btn-primary" onclick="openAddProjectModal()" style="white-space:nowrap;display:flex;align-items:center;gap:8px;">
+        <span>＋</span> Add Project
+      </button>
+    </div>
+  </section>
+
+  <div class="portfolio-grid" id="portfolioGrid">
+    <!-- Crisis24 -->
+    <div class="portfolio-card" data-category="corporate wix-studio">
+      <div class="portfolio-thumb"><div class="img-upload-zone empty" onclick="triggerUpload(this)"><input type="file" accept="image/*" onchange="loadImage(this)"><div class="img-placeholder-icon">🏢</div><div class="img-upload-overlay"><div class="upload-icon">📷</div><span>Upload screenshot</span></div></div></div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag">Corporate · Wix Studio</div>
+        <h3 contenteditable="true">Crisis24</h3>
+        <p contenteditable="true">Enterprise-grade Wix Studio build for a global security firm. Custom Velo integrations and CRM setup.</p>
+      </div>
+    </div>
+    <!-- Milk + Honey -->
+    <div class="portfolio-card" data-category="ecommerce booking">
+      <div class="portfolio-thumb"><div class="img-upload-zone empty" onclick="triggerUpload(this)"><input type="file" accept="image/*" onchange="loadImage(this)"><div class="img-placeholder-icon">✈️</div><div class="img-upload-overlay"><div class="upload-icon">📷</div><span>Upload screenshot</span></div></div></div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag">Travel · eCommerce · Booking</div>
+        <h3 contenteditable="true">Milk + Honey Travels</h3>
+        <p contenteditable="true">Luxury travel booking site with dynamic packages, filters, and custom inquiry forms.</p>
+      </div>
+    </div>
+    <!-- Buzzworthy -->
+    <div class="portfolio-card" data-category="wix-studio corporate">
+      <div class="portfolio-thumb"><div class="img-upload-zone empty" onclick="triggerUpload(this)"><input type="file" accept="image/*" onchange="loadImage(this)"><div class="img-placeholder-icon">🎬</div><div class="img-upload-overlay"><div class="upload-icon">📷</div><span>Upload screenshot</span></div></div></div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag">Creative · Wix Studio</div>
+        <h3 contenteditable="true">Buzzworthy Studio</h3>
+        <p contenteditable="true">Bold creative agency portfolio with animated transitions and case study layout.</p>
+      </div>
+    </div>
+    <!-- Bellroy -->
+    <div class="portfolio-card" data-category="ecommerce wix-studio">
+      <div class="portfolio-thumb"><div class="img-upload-zone empty" onclick="triggerUpload(this)"><input type="file" accept="image/*" onchange="loadImage(this)"><div class="img-placeholder-icon">🎒</div><div class="img-upload-overlay"><div class="upload-icon">📷</div><span>Upload screenshot</span></div></div></div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag">eCommerce · Wix Studio</div>
+        <h3 contenteditable="true">Bellroy</h3>
+        <p contenteditable="true">Wix Store setup with advanced product filtering, inventory management, and checkout flow.</p>
+      </div>
+    </div>
+    <!-- Arcade Shark -->
+    <div class="portfolio-card" data-category="velo wix-studio">
+      <div class="portfolio-thumb"><div class="img-upload-zone empty" onclick="triggerUpload(this)"><input type="file" accept="image/*" onchange="loadImage(this)"><div class="img-placeholder-icon">🎮</div><div class="img-upload-overlay"><div class="upload-icon">📷</div><span>Upload screenshot</span></div></div></div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag">Velo · Custom Code</div>
+        <h3 contenteditable="true">Arcade Shark</h3>
+        <p contenteditable="true">Complex delivery fee calculator built with Wix Velo — dynamic logic, real-time pricing output.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- No results message -->
+  <div id="noResults" style="display:none;text-align:center;padding:80px 60px;color:var(--muted);">
+    <div style="font-size:48px;margin-bottom:16px;">🔍</div>
+    <p style="font-size:16px;">No projects in this category yet. <br>Upload one using <strong style="color:var(--lime);">+ Add Project</strong></p>
+  </div>
+</div>
+
+<!-- ========== ADD PROJECT MODAL ========== -->
+<div id="addProjectModal" style="display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);align-items:center;justify-content:center;">
+  <div style="background:#ffffff;border:1px solid var(--border);border-radius:20px;padding:48px;width:560px;max-width:90vw;position:relative;max-height:90vh;overflow-y:auto;color:var(--black);">
+    <button onclick="closeAddProjectModal()" style="position:absolute;top:20px;right:20px;background:var(--card);border:1px solid var(--border);color:var(--black);width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;">×</button>
+
+    <div style="font-family:var(--font-display);font-size:32px;margin-bottom:32px;">ADD PROJECT</div>
+
+    <!-- Image drop zone -->
+    <div id="modalImageZone" onclick="document.getElementById('modalImageInput').click()"
+      style="border:2px dashed var(--border);border-radius:14px;aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;margin-bottom:24px;transition:all 0.2s;background:var(--card);position:relative;overflow:hidden;">
+      <input type="file" id="modalImageInput" accept="image/*" style="display:none;" onchange="previewModalImage(this)">
+      <img id="modalImagePreview" src="" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px;">
+      <div id="modalImagePlaceholder" style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div style="font-size:36px;">📷</div>
+        <span style="color:var(--lime);font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;">Click to upload screenshot</span>
+        <span style="color:var(--muted);font-size:12px;">PNG, JPG, WEBP supported</span>
+      </div>
+    </div>
+
+    <!-- Fields -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="form-group">
+        <label>Project Name</label>
+        <input type="text" id="newProjectName" placeholder="e.g. Bellroy Store">
+      </div>
+      <div class="form-group">
+        <label>Short Description</label>
+        <input type="text" id="newProjectDesc" placeholder="What did you build?">
+      </div>
+      <div class="form-group">
+        <label>Category (choose all that apply)</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;" id="modalCategoryPicker">
+          <label style="cursor:pointer;"><input type="checkbox" value="wix-studio" style="margin-right:6px;">Wix Studio</label>
+          <label style="cursor:pointer;"><input type="checkbox" value="ecommerce" style="margin-right:6px;">eCommerce</label>
+          <label style="cursor:pointer;"><input type="checkbox" value="booking" style="margin-right:6px;">Booking Sites</label>
+          <label style="cursor:pointer;"><input type="checkbox" value="corporate" style="margin-right:6px;">Corporate</label>
+          <label style="cursor:pointer;"><input type="checkbox" value="velo" style="margin-right:6px;">Velo / Code</label>
+          <label style="cursor:pointer;"><input type="checkbox" value="wordpress" style="margin-right:6px;">WordPress</label>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="addProjectToGrid()" style="width:100%;margin-top:28px;font-size:15px;padding:16px;">Add to Portfolio →</button>
+  </div>
+</div>
+
+<!-- ========== CASE STUDY PAGE ========== -->
+<div class="page" id="page-casestudy">
+  <section class="casestudy-page">
+    <div class="section-label">Deep Dives</div>
+    <h2 class="section-title" contenteditable="true">CASE STUDIES</h2>
+    <div class="case-list">
+      <div class="case-row">
+        <div class="case-num">01</div>
+        <div class="case-info">
+          <h3 contenteditable="true">Crisis24 — Enterprise Wix Studio Rebuild</h3>
+          <p contenteditable="true">Full platform migration with Velo integrations, CRM connection, and custom member login flows.</p>
+        </div>
+        <div class="case-tags">
+          <span class="case-tag">Wix Studio</span>
+          <span class="case-tag">Velo</span>
+          <span class="case-tag">CRM</span>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="case-num">02</div>
+        <div class="case-info">
+          <h3 contenteditable="true">Milk + Honey Travels — Booking Platform</h3>
+          <p contenteditable="true">Dynamic travel booking experience with custom inquiry flow, destination filters, and itinerary builder.</p>
+        </div>
+        <div class="case-tags">
+          <span class="case-tag">Wix Bookings</span>
+          <span class="case-tag">eCommerce</span>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="case-num">03</div>
+        <div class="case-info">
+          <h3 contenteditable="true">Arcade Shark — Delivery Fee Calculator</h3>
+          <p contenteditable="true">Complex custom Velo calculator with real-time dynamic pricing, zone detection, and UI logic.</p>
+        </div>
+        <div class="case-tags">
+          <span class="case-tag">Velo</span>
+          <span class="case-tag">JavaScript</span>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="case-num">04</div>
+        <div class="case-info">
+          <h3 contenteditable="true">Bellroy — Wix eCommerce Setup</h3>
+          <p contenteditable="true">Complete Wix Stores configuration with product variants, inventory sync, and payment gateway integration.</p>
+        </div>
+        <div class="case-tags">
+          <span class="case-tag">Wix Stores</span>
+          <span class="case-tag">eCommerce</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== TESTIMONIALS PAGE ========== -->
+<div class="page" id="page-testimonials">
+  <section class="testimonials-page">
+    <div class="section-label">Client Feedback</div>
+    <h2 class="section-title" contenteditable="true">WHAT CLIENTS SAY</h2>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text" contenteditable="true">"Isaac delivered exactly what we needed. The Wix Velo code was clean, well-documented, and everything worked perfectly on launch day. Highly recommend."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="overflow:hidden;position:relative;cursor:pointer;" onclick="triggerUpload(this.querySelector('.avatar-upload-zone'))"><div class="avatar-upload-zone"><input type="file" accept="image/*" onchange="loadImage(this)"><span style="font-weight:700;color:var(--black);font-size:14px;z-index:1;">JM</span><div class="avatar-overlay"><span>📷</span></div></div></div>
+          <div>
+            <div class="testi-name" contenteditable="true">James M.</div>
+            <div class="testi-role" contenteditable="true">CEO, Crisis24</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text" contenteditable="true">"Absolutely professional. He understood the brief immediately and built our booking system faster than expected. Will definitely work with him again."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="overflow:hidden;position:relative;cursor:pointer;" onclick="triggerUpload(this.querySelector('.avatar-upload-zone'))"><div class="avatar-upload-zone"><input type="file" accept="image/*" onchange="loadImage(this)"><span style="font-weight:700;color:var(--black);font-size:14px;z-index:1;">SL</span><div class="avatar-overlay"><span>📷</span></div></div></div>
+          <div>
+            <div class="testi-name" contenteditable="true">Sophie L.</div>
+            <div class="testi-role" contenteditable="true">Founder, Milk + Honey Travels</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text" contenteditable="true">"Great communicator, fast turnaround, and the end result looked incredible. The revamp transformed our online presence completely."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="overflow:hidden;position:relative;cursor:pointer;" onclick="triggerUpload(this.querySelector('.avatar-upload-zone'))"><div class="avatar-upload-zone"><input type="file" accept="image/*" onchange="loadImage(this)"><span style="font-weight:700;color:var(--black);font-size:14px;z-index:1;">RK</span><div class="avatar-overlay"><span>📷</span></div></div></div>
+          <div>
+            <div class="testi-name" contenteditable="true">Rachel K.</div>
+            <div class="testi-role" contenteditable="true">Director, Buzzworthy Studio</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text" contenteditable="true">"Isaac's attention to detail is unmatched. Every pixel was exactly where it needed to be. Our Wix store is running better than ever."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="overflow:hidden;position:relative;cursor:pointer;" onclick="triggerUpload(this.querySelector('.avatar-upload-zone'))"><div class="avatar-upload-zone"><input type="file" accept="image/*" onchange="loadImage(this)"><span style="font-weight:700;color:var(--black);font-size:14px;z-index:1;">TB</span><div class="avatar-overlay"><span>📷</span></div></div></div>
+          <div>
+            <div class="testi-name" contenteditable="true">Tom B.</div>
+            <div class="testi-role" contenteditable="true">Head of eCommerce, Bellroy</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text" contenteditable="true">"Delivered a complex Velo calculator project on time and with zero bugs. The logic was exactly what we asked for. 10/10 would hire again."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="overflow:hidden;position:relative;cursor:pointer;" onclick="triggerUpload(this.querySelector('.avatar-upload-zone'))"><div class="avatar-upload-zone"><input type="file" accept="image/*" onchange="loadImage(this)"><span style="font-weight:700;color:var(--black);font-size:14px;z-index:1;">AJ</span><div class="avatar-overlay"><span>📷</span></div></div></div>
+          <div>
+            <div class="testi-name" contenteditable="true">Alex J.</div>
+            <div class="testi-role" contenteditable="true">Operations, Arcade Shark</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text" contenteditable="true">"Responsive, talented, and genuinely invested in the success of our project. One of the best freelancers I've worked with on Upwork."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="overflow:hidden;position:relative;cursor:pointer;" onclick="triggerUpload(this.querySelector('.avatar-upload-zone'))"><div class="avatar-upload-zone"><input type="file" accept="image/*" onchange="loadImage(this)"><span style="font-weight:700;color:var(--black);font-size:14px;z-index:1;">MR</span><div class="avatar-overlay"><span>📷</span></div></div></div>
+          <div>
+            <div class="testi-name" contenteditable="true">Maria R.</div>
+            <div class="testi-role" contenteditable="true">Marketing Manager</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== UPWORK PAGE ========== -->
+<div class="page" id="page-upwork">
+  <section class="upwork-page">
+    <div class="section-label">Upwork Profile</div>
+    <h2 class="section-title" contenteditable="true">MY UPWORK SHOWCASE</h2>
+
+    <div class="upwork-profile-card">
+      <div class="upwork-avatar" style="overflow:hidden;position:relative;cursor:pointer;" onclick="triggerUpload(this.querySelector('.avatar-upload-zone'))">
+        <div class="avatar-upload-zone">
+          <input type="file" accept="image/*" onchange="loadImage(this)">
+          <span style="font-size:48px;font-family:var(--font-display);color:var(--black);z-index:1;">IB</span>
+          <div class="avatar-overlay"><span>📷</span><span>Change</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="upwork-badge-row">
+          <span class="upwork-badge">🏆 100% Job Success</span>
+          <span class="upwork-badge">✔ Certified Wix Velo</span>
+          <span class="upwork-badge">⭐ 5-Star Rated</span>
+        </div>
+        <div class="upwork-title" contenteditable="true">Isaac Bukola</div>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:12px;" contenteditable="true">Wix Expert Developer · Velo Specialist · CMS & eCommerce Pro</p>
+        <p class="upwork-desc" contenteditable="true">$10/hr · Lagos, Nigeria · 2+ years on Upwork · 50+ completed projects with verified 5-star reviews across web design, Wix Studio, Velo development, eCommerce, and booking system builds.</p>
+      </div>
+    </div>
+
+    <div class="upwork-stats">
+      <div class="upwork-stat">
+        <div class="big" contenteditable="true">50+</div>
+        <div class="small">Projects Completed</div>
+      </div>
+      <div class="upwork-stat">
+        <div class="big" contenteditable="true">100%</div>
+        <div class="small">Job Success Score</div>
+      </div>
+      <div class="upwork-stat">
+        <div class="big" contenteditable="true">5.0</div>
+        <div class="small">Average Rating</div>
+      </div>
+      <div class="upwork-stat">
+        <div class="big" contenteditable="true">$10</div>
+        <div class="small">Hourly Rate</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:20px;">
+      <a class="btn-primary" href="https://www.upwork.com/freelancers/~0165dad1c178243d4b?mp_source=share" target="_blank" rel="noopener">View My Upwork Profile →</a>
+    </div>
+  </section>
+</div>
+
+<!-- ========== ASSURANCE PAGE ========== -->
+<div class="page" id="page-assurance">
+  <section class="assurance-page">
+    <div class="section-label">My Promise</div>
+    <h2 class="section-title" contenteditable="true">WHY TRUST ME</h2>
+    <p style="color:var(--muted);max-width:600px;margin-bottom:0;" contenteditable="true">Every project I take on comes with a clear set of commitments. Here's what you can always expect when working with me.</p>
+    <div class="assurance-grid">
+      <div class="assurance-card">
+        <div class="assurance-icon">✅</div>
+        <div>
+          <h3 contenteditable="true">100% Client Satisfaction</h3>
+          <p contenteditable="true">Your satisfaction isn't just a goal — it's a guarantee. I don't consider a project done until you're genuinely happy with the result.</p>
+        </div>
+      </div>
+      <div class="assurance-card">
+        <div class="assurance-icon">⚡</div>
+        <div>
+          <h3 contenteditable="true">Fast Turnaround</h3>
+          <p contenteditable="true">I respect your timeline. I work efficiently without cutting corners, and I'll always communicate clearly if anything shifts.</p>
+        </div>
+      </div>
+      <div class="assurance-card">
+        <div class="assurance-icon">💬</div>
+        <div>
+          <h3 contenteditable="true">Clear Communication</h3>
+          <p contenteditable="true">No ghosting. No confusion. You'll always know what I'm working on, what's next, and when to expect updates.</p>
+        </div>
+      </div>
+      <div class="assurance-card">
+        <div class="assurance-icon">🔒</div>
+        <div>
+          <h3 contenteditable="true">Post-Delivery Support</h3>
+          <p contenteditable="true">After handoff, I stick around. If something needs tweaking or breaks, I'll fix it — no extra charge for reasonable post-delivery support.</p>
+        </div>
+      </div>
+      <div class="assurance-card">
+        <div class="assurance-icon">📱</div>
+        <div>
+          <h3 contenteditable="true">Mobile-First Design</h3>
+          <p contenteditable="true">Every site I build is fully responsive across all devices — desktop, tablet, and mobile — tested before delivery.</p>
+        </div>
+      </div>
+      <div class="assurance-card">
+        <div class="assurance-icon">💰</div>
+        <div>
+          <h3 contenteditable="true">Affordable Rates</h3>
+          <p contenteditable="true">Quality work doesn't have to cost a fortune. I offer competitive, transparent pricing with no hidden fees or surprise charges.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== SERVICES PAGE ========== -->
+<div class="page" id="page-services">
+  <section class="services-page">
+    <div class="section-label">Platforms & Expertise</div>
+    <h2 class="section-title" contenteditable="true">SERVICES & PLATFORMS</h2>
+    <div class="services-full-grid">
+      <div class="service-full-card"><div class="service-icon">🎨</div><h3 contenteditable="true">Wix / Wix Studio</h3><p contenteditable="true">Custom design, advanced layouts, animations, and full-site builds from scratch.</p></div>
+      <div class="service-full-card"><div class="service-icon">⚡</div><h3 contenteditable="true">Wix Velo / Corvid</h3><p contenteditable="true">Custom backend code, APIs, databases, dynamic pages, and complex logic.</p></div>
+      <div class="service-full-card"><div class="service-icon">📐</div><h3 contenteditable="true">Wix Editor X</h3><p contenteditable="true">Advanced responsive design using Editor X breakpoints and grid systems.</p></div>
+      <div class="service-full-card"><div class="service-icon">🎟️</div><h3 contenteditable="true">Wix Events</h3><p contenteditable="true">Event pages, ticket sales, RSVP forms, and attendee management.</p></div>
+      <div class="service-full-card"><div class="service-icon">📅</div><h3 contenteditable="true">Wix Bookings</h3><p contenteditable="true">Full booking system setup for appointments, classes, and services.</p></div>
+      <div class="service-full-card"><div class="service-icon">🍽️</div><h3 contenteditable="true">Wix Restaurants</h3><p contenteditable="true">Menu setup, online ordering, delivery integrations, and restaurant pages.</p></div>
+      <div class="service-full-card"><div class="service-icon">🛒</div><h3 contenteditable="true">Wix Stores</h3><p contenteditable="true">Product setup, payment gateways, inventory, shipping rules, and checkout.</p></div>
+      <div class="service-full-card"><div class="service-icon">💬</div><h3 contenteditable="true">Wix Forums & Blog</h3><p contenteditable="true">Community forums, blog setup, categories, tags, and content management.</p></div>
+      <div class="service-full-card"><div class="service-icon">👥</div><h3 contenteditable="true">Wix Members Area</h3><p contenteditable="true">Gated content, member profiles, subscription plans, and login flows.</p></div>
+      <div class="service-full-card"><div class="service-icon">🔍</div><h3 contenteditable="true">Wix SEO Tools</h3><p contenteditable="true">On-page SEO, structured data, sitemaps, and performance optimization.</p></div>
+      <div class="service-full-card"><div class="service-icon">📧</div><h3 contenteditable="true">Wix Email Marketing</h3><p contenteditable="true">Email campaigns, automations, subscriber lists, and drip sequences.</p></div>
+      <div class="service-full-card"><div class="service-icon">🔌</div><h3 contenteditable="true">WordPress & Shopify</h3><p contenteditable="true">Custom builds, theme development, plugin setup, and migrations to/from Wix.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== FAQ PAGE ========== -->
+<div class="page" id="page-faq">
+  <section class="faq-page">
+    <div class="section-label">Got Questions?</div>
+    <h2 class="section-title" contenteditable="true">FREQUENTLY ASKED</h2>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question"><span contenteditable="true">How long does a typical Wix project take?</span><div class="faq-icon">+</div></div>
+      <div class="faq-answer" contenteditable="true">It depends on complexity. A simple landing page takes 2–4 days. A full multi-page Wix Studio site with Velo integrations typically takes 1–3 weeks. I'll give you an accurate timeline after reviewing your brief.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question"><span contenteditable="true">Do you offer revisions?</span><div class="faq-icon">+</div></div>
+      <div class="faq-answer" contenteditable="true">Yes. I include revisions in every project until you're satisfied. I'll work with you through feedback rounds to get everything exactly right before final delivery.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question"><span contenteditable="true">Can you migrate my existing website to Wix?</span><div class="faq-icon">+</div></div>
+      <div class="faq-answer" contenteditable="true">Absolutely. I've migrated sites from WordPress, Squarespace, Webflow, and custom HTML to Wix. I'll recreate your design and content in Wix while improving the overall structure and performance.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question"><span contenteditable="true">What's your hourly rate?</span><div class="faq-icon">+</div></div>
+      <div class="faq-answer" contenteditable="true">My Upwork rate is $10/hr. For fixed-price projects, I'll provide a clear quote after reviewing your requirements. I always aim to be transparent and fair with pricing.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question"><span contenteditable="true">Do you provide post-launch support?</span><div class="faq-icon">+</div></div>
+      <div class="faq-answer" contenteditable="true">Yes. I stay available after delivery for reasonable fixes or tweaks. For ongoing maintenance or monthly support, I offer retainer arrangements as well.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question"><span contenteditable="true">Can you work with my existing Wix site?</span><div class="faq-icon">+</div></div>
+      <div class="faq-answer" contenteditable="true">Yes. Whether you need a section updated, a bug fixed, a new feature added, or a full redesign — I can work within your existing Wix setup without starting from scratch.</div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== CONTACT PAGE ========== -->
+<div class="page" id="page-contact">
+  <section class="contact-page">
+    <div>
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title" contenteditable="true">LET'S BUILD<br>SOMETHING</h2>
+      <div class="contact-info">
+        <div class="contact-info-item">
+          <div class="contact-info-icon">📍</div>
+          <div>
+            <h4>Location</h4>
+            <p contenteditable="true">Lagos, Nigeria</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">💼</div>
+          <div>
+            <h4>Upwork Profile</h4>
+            <a href="https://www.upwork.com/freelancers/~0165dad1c178243d4b?mp_source=share" target="_blank" rel="noopener" style="font-size:16px;font-weight:500;color:var(--lime);text-decoration:none;">Isaac Bukola on Upwork ↗</a>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">⏱️</div>
+          <div>
+            <h4>Response Time</h4>
+            <p contenteditable="true">Usually within a few hours</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">✅</div>
+          <div>
+            <h4>Availability</h4>
+            <p contenteditable="true">Open to new projects</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <!-- Payment choice tabs -->
+      <div style="display:flex;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:8px;">
+        <button id="tab-hire" onclick="switchTab('hire')" style="flex:1;padding:12px;font-size:13px;font-weight:600;border:none;cursor:pointer;background:var(--lime);color:var(--black);transition:all 0.2s;">💼 Hire via Upwork</button>
+        <button id="tab-direct" onclick="switchTab('direct')" style="flex:1;padding:12px;font-size:13px;font-weight:600;border:none;cursor:pointer;background:var(--card);color:var(--muted);transition:all 0.2s;">💳 Direct / Offline Payment</button>
+      </div>
+
+      <!-- Upwork hire note -->
+      <div id="panel-hire" style="background:rgba(207,245,36,0.08);border:1px solid rgba(207,245,36,0.25);border-radius:10px;padding:14px 18px;font-size:13px;color:var(--muted);margin-bottom:4px;display:block;">
+        ✅ Preferred method — secure payments & dispute protection via Upwork.
+        <a href="https://www.upwork.com/freelancers/~0165dad1c178243d4b?mp_source=share" target="_blank" style="color:var(--lime);font-weight:600;text-decoration:none;margin-left:4px;">Go to my Upwork profile ↗</a>
+      </div>
+
+      <!-- Direct payment note -->
+      <div id="panel-direct" style="background:rgba(255,200,0,0.07);border:1px solid rgba(255,200,0,0.2);border-radius:10px;padding:14px 18px;font-size:13px;color:var(--muted);margin-bottom:4px;display:none;">
+        💳 For direct/offline payments — fill the form below and I'll send you payment details via email.
+      </div>
+
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="cf-name" placeholder="John Smith">
+      </div>
+      <div class="form-group">
+        <label>Your Email</label>
+        <input type="email" id="cf-email" placeholder="john@example.com">
+      </div>
+      <div class="form-group">
+        <label>Service Needed</label>
+        <select id="cf-service">
+          <option>Wix / Wix Studio Build</option>
+          <option>Wix Velo Custom Code</option>
+          <option>eCommerce Store</option>
+          <option>Website Revamp</option>
+          <option>Wix Bookings Setup</option>
+          <option>WordPress / Shopify</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Project Details</label>
+        <textarea id="cf-message" placeholder="Tell me about your project, timeline, and budget..."></textarea>
+      </div>
+      <button class="btn-primary" onclick="sendContactForm()" style="width:100%;font-size:15px;padding:16px;" id="cf-submit">Send Message to Isaac →</button>
+      <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:8px;">This will open your email app pre-filled and ready to send to <strong>isaacbukola96@gmail.com</strong></p>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ISAAC<span>.</span></div>
+  <p class="footer-copy" contenteditable="true">© 2026 Isaac Bukola. Wix Expert Developer.</p>
+  <div class="footer-links">
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('portfolio')">Work</a>
+    <a href="#" onclick="showPage('contact')">Contact</a>
+  </div>
+</footer>
+
+<!-- Edit Mode Toggle - hidden by default, unlock with password -->
+<div class="edit-mode-banner" onclick="unlockEditMode()" id="editBanner" style="display:none;">
+  <div class="edit-dot"></div>
+  <span id="editLabel">Edit Mode: ON</span>
+</div>
+
+<!-- Secret unlock trigger - triple click on footer logo -->
+<style>
+  .footer-logo { user-select: none; }
+</style>
+
+<script>
+  // ---- CLICK-BASED DROPDOWNS ----
+  document.querySelectorAll('.nav-links > li').forEach(li => {
+    const dropdown = li.querySelector('.dropdown');
+    if (!dropdown) return;
+    const trigger = li.querySelector('span');
+    if (trigger) {
+      trigger.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const isOpen = li.classList.contains('dd-open');
+        // Close all
+        document.querySelectorAll('.nav-links > li.dd-open').forEach(o => o.classList.remove('dd-open'));
+        if (!isOpen) li.classList.add('dd-open');
+      });
+    }
+    // Close when clicking a dropdown item
+    dropdown.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        li.classList.remove('dd-open');
+      });
+    });
+  });
+
+  // Click outside closes all dropdowns
+  document.addEventListener('click', function() {
+    document.querySelectorAll('.nav-links > li.dd-open').forEach(li => li.classList.remove('dd-open'));
+  });
+
+  // ---- 3D TILT on PORTFOLIO CARDS ----
+  function applyTilt(card) {
+    card.addEventListener('mousemove', function(e) {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      const rotX = ((y - cy) / cy) * -6;
+      const rotY = ((x - cx) / cx) * 8;
+      card.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.02)`;
+      card.style.transition = 'box-shadow 0.3s, border-color 0.3s';
+    });
+    card.addEventListener('mouseleave', function() {
+      card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale(1)';
+      card.style.transition = 'transform 0.4s ease, box-shadow 0.3s, border-color 0.3s';
+    });
+  }
+
+  document.querySelectorAll('.portfolio-card').forEach(applyTilt);
+
+
+
+  // Page navigation
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    window.scrollTo(0, 0);
+
+    // Update active nav link
+    document.querySelectorAll('.nav-links a, .nav-links span').forEach(a => a.classList.remove('active-link'));
+    const el = document.getElementById('nav-' + id);
+    if (el) el.classList.add('active-link');
+  }
+
+  // FAQ toggle
+  function toggleFaq(el) {
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+    if (!isOpen) el.classList.add('open');
+  }
+
+  // ---- PORTFOLIO FILTERS ----
+  let activeFilter = 'all';
+
+  document.getElementById('portfolioFilters').addEventListener('click', function(e) {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    activeFilter = btn.dataset.filter;
+    document.querySelectorAll('#portfolioFilters .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyFilter();
+  });
+
+  function applyFilter() {
+    const cards = document.querySelectorAll('#portfolioGrid .portfolio-card');
+    let visible = 0;
+    cards.forEach(card => {
+      const cats = card.dataset.category || '';
+      const match = activeFilter === 'all' || cats.split(' ').includes(activeFilter);
+      card.style.display = match ? 'block' : 'none';
+      if (match) visible++;
+    });
+    document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  // ---- ADD PROJECT MODAL ----
+  let modalImageDataURL = null;
+
+  function openAddProjectModal() {
+    const modal = document.getElementById('addProjectModal');
+    modal.style.display = 'flex';
+    // reset
+    document.getElementById('newProjectName').value = '';
+    document.getElementById('newProjectDesc').value = '';
+    document.querySelectorAll('#modalCategoryPicker input').forEach(cb => cb.checked = false);
+    document.getElementById('modalImagePreview').style.display = 'none';
+    document.getElementById('modalImagePlaceholder').style.display = 'flex';
+    document.getElementById('modalImageInput').value = '';
+    modalImageDataURL = null;
+  }
+
+  function closeAddProjectModal() {
+    document.getElementById('addProjectModal').style.display = 'none';
+  }
+
+  // Close modal on backdrop click
+  document.getElementById('addProjectModal').addEventListener('click', function(e) {
+    if (e.target === this) closeAddProjectModal();
+  });
+
+  function previewModalImage(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      modalImageDataURL = e.target.result;
+      document.getElementById('modalImagePreview').src = modalImageDataURL;
+      document.getElementById('modalImagePreview').style.display = 'block';
+      document.getElementById('modalImagePlaceholder').style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function addProjectToGrid() {
+    const name = document.getElementById('newProjectName').value.trim() || 'New Project';
+    const desc = document.getElementById('newProjectDesc').value.trim() || 'Add a description.';
+    const checkedCats = [...document.querySelectorAll('#modalCategoryPicker input:checked')].map(cb => cb.value);
+    const catStr = checkedCats.length > 0 ? checkedCats.join(' ') : 'all';
+    const tagLabel = checkedCats.length > 0 ? checkedCats.map(c => c.replace('-', ' ')).join(' · ') : 'General';
+
+    const thumbHTML = modalImageDataURL
+      ? `<img src="${modalImageDataURL}" style="width:100%;height:100%;object-fit:cover;display:block;">`
+      : `<div class="img-upload-zone empty" onclick="triggerUpload(this)"><input type="file" accept="image/*" onchange="loadImage(this)"><div class="img-placeholder-icon">🖼️</div><div class="img-upload-overlay"><div class="upload-icon">📷</div><span>Upload screenshot</span></div></div>`;
+
+    const card = document.createElement('div');
+    card.className = 'portfolio-card';
+    card.dataset.category = catStr;
+    card.innerHTML = `
+      <div class="portfolio-thumb">${thumbHTML}</div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag" style="text-transform:capitalize;">${tagLabel}</div>
+        <h3 contenteditable="true">${name}</h3>
+        <p contenteditable="true">${desc}</p>
+      </div>
+    `;
+
+    // Add with animation
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'all 0.35s ease';
+    document.getElementById('portfolioGrid').appendChild(card);
+    setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'none'; }, 30);
+    applyTilt(card);
+
+    closeAddProjectModal();
+    // Switch to All filter to show new card
+    activeFilter = 'all';
+    document.querySelectorAll('#portfolioFilters .filter-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector('#portfolioFilters .filter-btn[data-filter="all"]').classList.add('active');
+    applyFilter();
+  }
+
+
+
+  // Image upload
+  function triggerUpload(zone) {
+    if (!editMode) return; // blocked when edit mode is off
+    if (!zone) return;
+    const input = zone.querySelector('input[type="file"]');
+    if (input) input.click();
+  }
+
+  function loadImage(input) {
+    if (!editMode) return; // blocked when edit mode is off
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const zone = input.closest('.img-upload-zone, .avatar-upload-zone');
+      if (!zone) return;
+
+      // Remove placeholder icon if present
+      const placeholder = zone.querySelector('.img-placeholder-icon');
+      if (placeholder) placeholder.remove();
+
+      // Remove existing img
+      const existing = zone.querySelector('img');
+      if (existing) existing.remove();
+
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      img.style.cssText = 'width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:0;border-radius:inherit;';
+      zone.insertBefore(img, zone.firstChild);
+
+      // Remove empty class
+      zone.classList.remove('empty');
+
+      // Update overlay text
+      const overlaySpan = zone.querySelector('.img-upload-overlay span:last-child');
+      if (overlaySpan) overlaySpan.textContent = 'Change image';
+    };
+    reader.readAsDataURL(file);
+  }
+
+
+  // ---- MOBILE NAV ----
+  function toggleMobileNav() {
+    const nav = document.getElementById('mobileNav');
+    const burger = document.getElementById('hamburger');
+    nav.classList.toggle('open');
+    burger.classList.toggle('open');
+    // Prevent body scroll when open
+    document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+  }
+
+  function mobileGo(page) {
+    showPage(page);
+    document.getElementById('mobileNav').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ---- CONTACT FORM — mailto to Gmail ----
+  function sendContactForm() {
+    const name    = document.getElementById('cf-name').value.trim();
+    const email   = document.getElementById('cf-email').value.trim();
+    const service = document.getElementById('cf-service').value;
+    const message = document.getElementById('cf-message').value.trim();
+    const isDirectTab = document.getElementById('tab-direct').style.background !== 'var(--card)' &&
+                        document.getElementById('panel-direct').style.display !== 'none';
+
+    if (!name || !email) {
+      alert('Please fill in your name and email.');
+      return;
+    }
+
+    const paymentNote = isDirectTab ? '\n\nPayment Method: Direct / Offline Payment' : '\n\nPayment Method: Via Upwork';
+    const subject = encodeURIComponent(`New Project Enquiry — ${service} | from ${name}`);
+    const body = encodeURIComponent(
+      `Hi Isaac,\n\nMy name is ${name} and my email is ${email}.\n\nService Needed: ${service}\n\n${message}${paymentNote}\n\n---\nSent from your portfolio website`
+    );
+
+    window.location.href = `mailto:isaacbukola96@gmail.com?subject=${subject}&body=${body}`;
+  }
+
+  // ---- PAYMENT TABS ----
+  function switchTab(tab) {
+    const hireBtn   = document.getElementById('tab-hire');
+    const directBtn = document.getElementById('tab-direct');
+    const hirePanel = document.getElementById('panel-hire');
+    const directPanel = document.getElementById('panel-direct');
+
+    if (tab === 'hire') {
+      hireBtn.style.background   = 'var(--lime)';
+      hireBtn.style.color        = 'var(--black)';
+      directBtn.style.background = 'var(--card)';
+      directBtn.style.color      = 'var(--muted)';
+      hirePanel.style.display    = 'block';
+      directPanel.style.display  = 'none';
+      document.getElementById('cf-submit').textContent = 'Send Message to Isaac →';
+    } else {
+      directBtn.style.background = 'var(--lime)';
+      directBtn.style.color      = 'var(--black)';
+      hireBtn.style.background   = 'var(--card)';
+      hireBtn.style.color        = 'var(--muted)';
+      hirePanel.style.display    = 'none';
+      directPanel.style.display  = 'block';
+      document.getElementById('cf-submit').textContent = 'Request Direct Payment Info →';
+    }
+  }
+
+  // ---- EDIT MODE — PASSWORD PROTECTED ----
+  let editMode = false;
+  let editUnlocked = false;
+
+  // Secret trigger: triple-click the footer logo to show password prompt
+  let clickCount = 0;
+  let clickTimer = null;
+  document.querySelector('.footer-logo').addEventListener('click', function() {
+    clickCount++;
+    clearTimeout(clickTimer);
+    clickTimer = setTimeout(() => { clickCount = 0; }, 600);
+    if (clickCount >= 3) {
+      clickCount = 0;
+      askForPassword();
+    }
+  });
+
+  function askForPassword() {
+    const pwd = prompt('Enter edit password:');
+    if (pwd === 'idowubbb123') {
+      editUnlocked = true;
+      editMode = true;
+      document.getElementById('editBanner').style.display = 'flex';
+      document.getElementById('editLabel').textContent = 'Edit Mode: ON';
+      document.getElementById('editBanner').style.background = 'var(--lime)';
+      document.getElementById('editBanner').style.color = 'var(--black)';
+      enableEditing(true);
+    } else if (pwd !== null) {
+      alert('Incorrect password.');
+    }
+  }
+
+  function unlockEditMode() {
+    if (!editUnlocked) return;
+    editMode = !editMode;
+    enableEditing(editMode);
+    document.getElementById('editLabel').textContent = editMode ? 'Edit Mode: ON' : 'Edit Mode: OFF';
+    document.getElementById('editBanner').style.background = editMode ? 'var(--lime)' : '#ccc';
+    document.getElementById('editBanner').style.color = editMode ? 'var(--black)' : '#666';
+  }
+
+  function enableEditing(on) {
+    // Text editing
+    document.querySelectorAll('[contenteditable]').forEach(el => {
+      el.contentEditable = on;
+    });
+
+    // Image zones
+    document.querySelectorAll('.img-upload-zone, .avatar-upload-zone').forEach(zone => {
+      zone.style.cursor = on ? 'pointer' : 'default';
+      const overlay = zone.querySelector('.img-upload-overlay, .avatar-overlay');
+      if (overlay) overlay.style.display = on ? '' : 'none';
+    });
+
+    // Add Project button
+    const addBtn = document.querySelector('button[onclick="openAddProjectModal()"]');
+    if (addBtn) {
+      addBtn.style.opacity = on ? '1' : '0.35';
+      addBtn.style.pointerEvents = on ? 'auto' : 'none';
+    }
+  }
+
+  // Start locked — no editing for visitors
+  enableEditing(false);
+</script>
+</body>
+</html>
